@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diese Mbangue | Musicien & Artiste</title>
+<meta name="description" content="Diese Mbangue, artiste musicien camerounais basé à Bruxelles. Fusion afro, disco, funk, soul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9932A;
+  --gold-light: #E8B84B;
+  --rust: #8B3A1E;
+  --cream: #F5EFE6;
+  --ink: #0E0C09;
+  --ink-soft: #1C1812;
+  --warm-grey: #6B5D4F;
+  --border: rgba(201,147,42,0.18);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--cream);
+  overflow-x: hidden;
+}
+
+/* ─── NOISE TEXTURE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* ─── TYPOGRAPHY ─── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 28px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.5s, padding 0.4s;
+}
+
+nav.scrolled {
+  background: rgba(14,12,9,0.92);
+  backdrop-filter: blur(20px);
+  padding: 18px 60px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(245,239,230,0.7);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--cream);
+  transition: all 0.3s;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 40%, rgba(139,58,30,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 20% 70%, rgba(201,147,42,0.1) 0%, transparent 50%),
+    linear-gradient(180deg, rgba(14,12,9,0.3) 0%, rgba(14,12,9,0.75) 70%, var(--ink) 100%),
+    url('1.jpeg') center top/cover no-repeat;
+}
+
+/* Animated circles */
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: pulse-ring 8s ease-in-out infinite;
+}
+.hero-circle:nth-child(1) { width:300px; height:300px; top:15%; right:12%; animation-delay:0s; }
+.hero-circle:nth-child(2) { width:550px; height:550px; top:5%; right:3%; animation-delay:2s; opacity:0.5; }
+.hero-circle:nth-child(3) { width:800px; height:800px; top:-10%; right:-5%; animation-delay:4s; opacity:0.25; }
+
+@keyframes pulse-ring {
+  0%,100% { transform: scale(1); opacity: var(--op, 0.6); }
+  50% { transform: scale(1.05); opacity: calc(var(--op, 0.6) * 0.5); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 60px 80px;
+  max-width: 900px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(4rem, 9vw, 8rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  color: rgba(245,239,230,0.6);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  margin-bottom: 44px;
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 14px 32px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--cream);
+  padding: 14px 32px;
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(245,239,230,0.3);
+  cursor: pointer;
+  transition: border-color 0.3s, color 0.3s;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold-light); }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 40px;
+  right: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.4);
+}
+
+.scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(var(--gold), transparent);
+  animation: scroll-drop 2s ease-in-out infinite;
+}
+
+@keyframes scroll-drop {
+  0%,100% { transform: scaleY(1); transform-origin: top; }
+  50% { transform: scaleY(0.5); transform-origin: top; }
+}
+
+/* ─── SECTION SHARED ─── */
+section {
+  padding: 120px 60px;
+  position: relative;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  max-width: 60px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 60px;
+}
+
+/* ─── BIO ─── */
+#bio {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.bio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.bio-image-wrapper {
+  position: relative;
+}
+
+.bio-image {
+  width: 100%;
+  aspect-ratio: 3/4;
+  background: url('2.jpeg') center top/cover;
+  position: relative;
+}
+
+.bio-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(201,147,42,0.12) 0%, transparent 60%);
+}
+
+.bio-frame {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  width: calc(100% - 40px);
+  height: calc(100% - 40px);
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.bio-text {
+  padding: 20px 0;
+}
+
+.bio-text p {
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(245,239,230,0.75);
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.bio-text strong { color: var(--cream); font-weight: 500; }
+
+.bio-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1.5;
+  border-left: 2px solid var(--gold);
+  padding-left: 24px;
+  margin: 36px 0;
+}
+
+.bio-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.tag {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ─── DISCOGRAPHY ─── */
+#discographie {
+  max-width: 100%;
+  background: var(--ink);
+}
+
+.disc-inner { max-width: 1280px; margin: 0 auto; }
+
+.disc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.disc-card {
+  background: var(--ink-soft);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 1px solid transparent;
+}
+
+.disc-card:hover { border-color: var(--border); }
+
+.disc-cover {
+  aspect-ratio: 1;
+  background: #1C1812;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.disc-cover-inner {
+  width: 70%;
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #2A1E14, #3D2E1E);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.disc-cover-vinyl {
+  position: absolute;
+  width: 85%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(201,147,42,0.08);
+  background: radial-gradient(circle, #1a1208 20%, #0E0C09 20.5%, #1a1208 28%, #0E0C09 28.5%);
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+  transform: translateX(20px);
+  animation: spin 8s linear infinite;
+  animation-play-state: paused;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.disc-card:hover .disc-cover-vinyl {
+  opacity: 0.6;
+  animation-play-state: running;
+}
+
+.disc-info {
+  padding: 20px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.disc-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.disc-meta {
+  font-size: 0.72rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.disc-listen {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,0.4);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.3s;
+}
+
+.disc-listen:hover { color: var(--gold-light); }
+.disc-listen::after { content: '→'; }
+
+/* ─── CONCERTS ─── */
+#concerts {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--border);
+}
+
+.concerts-inner { max-width: 900px; margin: 0 auto; }
+
+.year-block { margin-bottom: 60px; }
+
+.year-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 300;
+  color: rgba(201,147,42,0.12);
+  line-height: 1;
+  margin-bottom: -10px;
+  user-select: none;
+}
+
+.concert-row {
+  display: flex;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(245,239,230,0.06);
+  gap: 24px;
+  transition: background 0.2s;
+}
+
+.concert-row:hover { background: rgba(201,147,42,0.04); }
+
+.concert-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.concert-date {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  min-width: 100px;
+  font-weight: 400;
+}
+
+.concert-venue {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--cream);
+  flex: 1;
+}
+
+.concert-city {
+  font-size: 0.78rem;
+  color: rgba(245,239,230,0.4);
+  letter-spacing: 0.08em;
+}
+
+.upcoming-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--ink);
+  padding: 3px 10px;
+  font-weight: 500;
+}
+
+/* ─── MEDIA ─── */
+#medias {
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+}
+
+.media-inner { max-width: 1280px; margin: 0 auto; }
+
+.media-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+}
+
+.media-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--ink-soft);
+}
+
+.media-card:first-child {
+  grid-row: 1 / 3;
+}
+
+.media-thumb {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: linear-gradient(135deg, #1C1812, #2A1E14);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.media-card:first-child .media-thumb {
+  aspect-ratio: unset;
+  height: 100%;
+  min-height: 400px;
+}
+
+.play-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(201,147,42,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: all 0.3s;
+  background: rgba(201,147,42,0.1);
+}
+
+.play-icon {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 9px 0 9px 16px;
+  border-color: transparent transparent transparent var(--gold);
+  margin-left: 3px;
+}
+
+.media-card:hover .play-btn {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.media-card:hover .play-icon {
+  border-color: transparent transparent transparent var(--ink);
+}
+
+.media-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-align: center;
+  color: rgba(245,239,230,0.5);
+  text-transform: uppercase;
+  padding: 0 16px;
+  font-weight: 300;
+}
+
+.media-caption {
+  padding: 16px 20px;
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: rgba(245,239,230,0.5);
+  letter-spacing: 0.04em;
+  border-top: 1px solid var(--border);
+}
+
+/* ─── CONTACT ─── */
+#contact {
+  background: var(--ink-soft);
+  border-top: 1px solid var(--border);
+}
+
+.contact-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 100px;
+  align-items: start;
+}
+
+.contact-info .section-title { margin-bottom: 40px; }
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  color: rgba(245,239,230,0.8);
+  font-weight: 300;
+}
+
+.form-field {
+  margin-bottom: 20px;
+}
+
+.form-field label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  padding: 14px 18px;
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  border-color: rgba(201,147,42,0.5);
+}
+
+.form-field textarea { resize: vertical; min-height: 120px; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+  padding: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--gold-light);
+  text-transform: uppercase;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 24px;
+}
+
+.social-icon {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: rgba(245,239,230,0.5);
+  font-size: 0.8rem;
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.footer-copy {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: rgba(245,239,230,0.25);
+}
+
+/* ─── MOBILE MENU ─── */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--ink);
+  z-index: 99;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+}
+
+.mobile-nav.open { display: flex; }
+
+.mobile-nav a {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--cream);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+
+.mobile-nav a:hover { color: var(--gold-light); }
+
+/* ─── ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  nav { padding: 20px 32px; }
+  nav.scrolled { padding: 14px 32px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 80px 32px; }
+  footer { padding: 40px 32px; }
+  .hero-content { padding: 0 32px 60px; }
+  .hero-scroll { right: 32px; }
+  .bio-layout { grid-template-columns: 1fr; gap: 48px; }
+  .bio-image { aspect-ratio: 4/3; }
+  .disc-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-inner { grid-template-columns: 1fr; gap: 60px; }
+  .media-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .media-card:first-child { grid-row: auto; grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .hero h1 { font-size: 3rem; }
+  .disc-grid { grid-template-columns: 1fr; }
+  .media-grid { grid-template-columns: 1fr; }
+  .media-card:first-child { grid-column: auto; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .hero-ctas { flex-direction: column; align-items: flex-start; }
+  .year-label { font-size: 3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Diese Mbangue</div>
+  <ul class="nav-links">
+    <li><a href="#bio">Biographie</a></li>
+    <li><a href="#discographie">Musique</a></li>
+    <li><a href="#concerts">Concerts</a></li>
+    <li><a href="#medias">Médias</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#bio" onclick="closeMobile()">Biographie</a>
+  <a href="#discographie" onclick="closeMobile()">Musique</a>
+  <a href="#concerts" onclick="closeMobile()">Concerts</a>
+  <a href="#medias" onclick="closeMobile()">Médias</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+    <div class="hero-circle"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bruxelles · Cameroun · Le Monde</div>
+    <h1>Diese<br><em>Mbangue</em></h1>
+    <p class="hero-tagline">Multi-instrumentaliste. Passeur de culture.<br>Fusion afro · Disco · Funk · Soul</p>
+    <div class="hero-ctas">
+      <a href="https://linktr.ee/diesembangue" target="_blank" class="btn-gold">Écouter maintenant</a>
+      <a href="#bio" class="btn-ghost">Découvrir</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</header>
+
+<!-- BIO -->
+<section id="bio">
+  <div class="bio-layout">
+    <div class="bio-image-wrapper reveal">
+      <div class="bio-image"></div>
+      <div class="bio-frame"></div>
+    </div>
+    <div class="bio-text reveal">
+      <div class="section-label">Biographie</div>
+      <h2 class="section-title">L'artiste derrière la musique</h2>
+      <p>Né au Cameroun et basé à <strong>Bruxelles</strong>, Diese Mbangue est un artiste musicien, compositeur et multi-instrumentiste dont la musique transcende les frontières culturelles.</p>
+      <blockquote class="bio-quote">« Une musique qui fait vibrer les cœurs et les corps — feel good music, authentique et universelle. »</blockquote>
+      <p>Il fusionne les rythmes africains — <strong>makossa, afrobeat</strong> — avec des influences modernes (disco, funk, soul) pour créer une musique électrique et universelle. Chantant en <strong>banen</strong>, l'une des 237 langues du Cameroun, il porte fièrement son héritage culturel.</p>
+      <p>Inspiré par Manu Dibango, Wes Madiko ou Eko Roosevelt, il a su construire une identité artistique forte, des scènes européennes aux festivals internationaux.</p>
+      <div class="bio-tags">
+        <span class="tag">Afrobeat</span>
+        <span class="tag">Makossa</span>
+        <span class="tag">Funk</span>
+        <span class="tag">Disco</span>
+        <span class="tag">Soul</span>
+        <span class="tag">Multi-instrumentiste</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCOGRAPHY -->
+<section id="discographie">
+  <div class="disc-inner">
+    <div class="reveal" style="margin-bottom:60px;">
+      <div class="section-label">Discographie</div>
+      <h2 class="section-title">L'œuvre musicale</h2>
+    </div>
+    <div class="disc-grid">
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">MANE</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2025 · Single</div>
+          <h3>Mane</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">AFRICAN SOUL</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2024 · EP</div>
+          <h3>African Soul</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">GRATITUDE</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2026 · Album — Mi nan beuti / Alane Mba</div>
+          <h3>Gratitude</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">SUSSENDI</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2023 · Single</div>
+          <h3>Sussendi</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">TEMEN</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2023 · Collab. Gone Deville, Sound of Mint</div>
+          <h3>Temen</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+      <div class="disc-card reveal">
+        <div class="disc-cover">
+          <div class="disc-cover-vinyl"></div>
+          <div class="disc-cover-inner">L'AUTRE DE TOI</div>
+        </div>
+        <div class="disc-info">
+          <div class="disc-meta">2020 · Album</div>
+          <h3>L'Autre de Toi</h3>
+          <a href="#" class="disc-listen">Écouter</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONCERTS -->
+<section id="concerts">
+  <div class="concerts-inner">
+    <div class="reveal" style="margin-bottom:60px;">
+      <div class="section-label">Live</div>
+      <h2 class="section-title">Sur scène</h2>
+    </div>
+
+    <div class="year-block reveal">
+      <div class="year-label">2026</div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">Printemps 2026</div>
+        <div class="concert-venue">Trefpunt</div>
+        <div class="concert-city">Gent</div>
+        <span class="upcoming-badge">À venir</span>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2026</div>
+        <div class="concert-venue">Music Village</div>
+        <div class="concert-city">Bruxelles</div>
+        <span class="upcoming-badge">À venir</span>
+      </div>
+    </div>
+
+    <div class="year-block reveal">
+      <div class="year-label">2025</div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">Nov. 2025</div>
+        <div class="concert-venue">Visa For Music</div>
+        <div class="concert-city">Rabat</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2025</div>
+        <div class="concert-venue">Centre Américain</div>
+        <div class="concert-city">Casablanca</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">Été 2025</div>
+        <div class="concert-venue">Sablon Music Festival</div>
+        <div class="concert-city">Bruxelles</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2025</div>
+        <div class="concert-venue">Kriekelaar</div>
+        <div class="concert-city">Bruxelles</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2025</div>
+        <div class="concert-venue">Sounds Jazz Club</div>
+        <div class="concert-city">Bruxelles</div>
+      </div>
+    </div>
+
+    <div class="year-block reveal">
+      <div class="year-label">2024</div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">Sept. 2024</div>
+        <div class="concert-venue">ManiFiesta</div>
+        <div class="concert-city">Ostende</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2024</div>
+        <div class="concert-venue">Festival</div>
+        <div class="concert-city">Eindhoven</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2024</div>
+        <div class="concert-venue">Piano Fabriek</div>
+        <div class="concert-city">Bruxelles</div>
+      </div>
+    </div>
+
+    <div class="year-block reveal">
+      <div class="year-label">2022–23</div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2023</div>
+        <div class="concert-venue">Jazzablanca</div>
+        <div class="concert-city">Casablanca</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2022</div>
+        <div class="concert-venue">Mittendrin</div>
+        <div class="concert-city">Munich</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2022</div>
+        <div class="concert-venue">Eden Sky</div>
+        <div class="concert-city">Salzbourg</div>
+      </div>
+      <div class="concert-row">
+        <div class="concert-dot"></div>
+        <div class="concert-date">2022</div>
+        <div class="concert-venue">Fête de la Musique</div>
+        <div class="concert-city">Maroc</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MÉDIAS -->
+<section id="medias">
+  <div class="media-inner">
+    <div class="reveal" style="margin-bottom:60px;">
+      <div class="section-label">Médias & Live</div>
+      <h2 class="section-title">En images</h2>
+    </div>
+    <div class="media-grid">
+
+      <div class="media-card reveal">
+        <div class="media-thumb">
+          <div class="play-btn"><div class="play-icon"></div></div>
+          <div class="media-label">Mane — Live Forest TV 2025</div>
+        </div>
+        <div class="media-caption">Live session · Bruxelles · 2025</div>
+      </div>
+
+      <div class="media-card reveal">
+        <div class="media-thumb">
+          <div class="play-btn"><div class="play-icon"></div></div>
+          <div class="media-label">Festival 1030 Kriekelaar</div>
+        </div>
+        <div class="media-caption">Bruxelles · 2024</div>
+      </div>
+
+      <div class="media-card reveal">
+        <div class="media-thumb">
+          <div class="play-btn"><div class="play-icon"></div></div>
+          <div class="media-label">Piano Fabriek Session</div>
+        </div>
+        <div class="media-caption">Bruxelles · 2024</div>
+      </div>
+
+      <div class="media-card reveal">
+        <div class="media-thumb">
+          <div class="play-btn"><div class="play-icon"></div></div>
+          <div class="media-label">Jazzablanca</div>
+        </div>
+        <div class="media-caption">Casablanca · 2018</div>
+      </div>
+
+      <div class="media-card reveal">
+        <div class="media-thumb">
+          <div class="play-btn"><div class="play-icon"></div></div>
+          <div class="media-label">Visa For Music</div>
+        </div>
+        <div class="media-caption">Rabat · 2025</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Travaillons ensemble</h2>
+      <div class="contact-detail">
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">diesembanguemusic@gmail.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Téléphone</span>
+          <span class="contact-value">+32 471 84 42 25</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Management</span>
+          <span class="contact-value">Christel Schouweiler<br>+212 6 00035333</span>
+        </div>
+      </div>
+      <a href="https://linktr.ee/diesembangue" target="_blank" class="btn-ghost">Tous les liens →</a>
+    </div>
+    <div class="reveal">
+      <div class="form-field">
+        <label>Nom</label>
+        <input type="text" placeholder="Votre nom complet">
+      </div>
+      <div class="form-field">
+        <label>Email</label>
+        <input type="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-field">
+        <label>Message</label>
+        <textarea placeholder="Décrivez votre projet, demande ou collaboration..."></textarea>
+      </div>
+      <button class="btn-gold" type="button" style="width:100%; justify-content:center; margin-top:8px;">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Diese Mbangue</div>
+  <div class="footer-socials">
+    <a href="#" class="social-icon" title="Instagram">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+    <a href="#" class="social-icon" title="YouTube">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+    </a>
+    <a href="#" class="social-icon" title="Facebook">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+    </a>
+    <a href="#" class="social-icon" title="Spotify">
+      <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+    </a>
+  </div>
+  <div class="footer-copy">© 2026 Diese Mbangue — Tous droits réservés</div>
+</footer>
+
+<script>
+// Navbar scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Mobile menu
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+hamburger.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+});
+
+function closeMobile() {
+  mobileNav.classList.remove('open');
+}
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
